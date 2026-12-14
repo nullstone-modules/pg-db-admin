@@ -1,3 +1,7 @@
+# 0.11.0 (Dec 14, 2026)
+* AWS: removed the invoker IAM user, its access key and its function URL permission, along with the `invoker` output. The lambda is invoked through `aws_lambda_invocation` with the caller's own credentials; only postgres access modules older than 0.6.0 used the invoker.
+* Upgrading deletes the `*-invoker` IAM user, its access key and policy, and the function URL resource-policy statement. The function URL itself is kept.
+
 # 0.10.1 (Unreleased)
 * Role memberships are ensured on create and update using `pg_has_role`, and granted `WITH INHERIT TRUE` on postgres 16+. Previously an update was a no-op and an existing non-inheriting row was mistaken for the grant.
 
